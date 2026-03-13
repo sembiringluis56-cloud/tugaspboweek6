@@ -1,78 +1,54 @@
 <?php
+# Interface digunakan sebagai kontrak
+# Setiap class yang mengimplementasikan Notifikasi wajib memiliki method kirim()
 
-/**
- * 1. Interface Notifikasi
- */
 interface Notifikasi {
     public function kirim();
 }
 
-/**
- * 2. Implementasi - Email
- */
+# Class Email mengimplementasikan interface Notifikasi
+# Artinya Email harus memiliki method kirim()
+
 class Email implements Notifikasi {
-    public function kirim() {
-        echo "Notifikasi dikirim melalui Email<br>";
+
+    public function kirim(){
+        echo "Notifikasi dikirim melalui Aplikasi <strong>Email</strong>";
     }
 }
 
-/**
- * 3. Implementasi - SMS
- */
+# Class SMS juga menggunakan interface yang sama
+# Method kirim() berisi implementasi sesuai jenis notifikasi
+
 class SMS implements Notifikasi {
-    public function kirim() {
-        echo "Notifikasi dikirim melalui SMS<br>";
+
+    public function kirim(){
+        echo "Notifikasi dikirim melalui Aplikasi <strong>SMS</strong>";
     }
 }
 
-/**
- * 4. Implementasi - WhatsApp
- */
+# Class WhatsApp sebagai implementasi lain dari interface Notifikasi
+
 class WhatsApp implements Notifikasi {
-    public function kirim() {
-        echo "Notifikasi dikirim melalui WhatsApp<br>";
+
+    public function kirim(){
+        echo "Notifikasi dikirim melalui Aplikasi <strong>WhatsApp</strong>";
     }
 }
 
-// --- TAMBAHAN 2 INTERFACE NOTIFIKASI BARU ---
-
-/**
- * 5. Implementasi - Telegram
- */
-class Telegram implements Notifikasi {
-    public function kirim() {
-        echo "Notifikasi dikirim melalui Telegram<br>";
-    }
-}
-
-/**
- * 6. Implementasi - Push Notification (Aplikasi)
- */
-class PushNotification implements Notifikasi {
-    public function kirim() {
-        echo "Notifikasi dikirim melalui Push Notification<br>";
-    }
-}
-
-/**
- * Fungsi pembantu (Polymorphism)
- */
-function prosesKirim(Notifikasi $media) {
-    $media->kirim();
-}
-
-// --- EKSEKUSI OUTPUT ---
-
+# Pembuatan objek dari masing-masing class
 $email = new Email();
 $sms = new SMS();
 $wa = new WhatsApp();
-$telegram = new Telegram();       // Baru
-$push = new PushNotification();   // Baru
 
-prosesKirim($email);
-prosesKirim($sms);
-prosesKirim($wa);
-prosesKirim($telegram);     // Baru
-prosesKirim($push);         // Baru
+# Pemanggilan method kirim()
+# Walaupun methodnya sama, hasilnya berbeda karena tiap class punya implementasi sendiri
 
+echo "<strong>Notifikasi Terkirim Pada App Mobile Pada Berikut: </Strong><br><br>";
+$email->kirim();
+echo "<br>";
+
+$sms->kirim();
+echo "<br>";
+
+$wa->kirim();
 ?>
